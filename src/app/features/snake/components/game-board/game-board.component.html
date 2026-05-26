@@ -1,0 +1,9 @@
+<div class="board board--{{ store.wallMode() }}">
+  @for (row of grid(); track $index; let rowIdx = $index) {
+    <div class="board__row">
+      @for (cell of row; track $index; let colIdx = $index) {
+        <div class="board__cell board__cell--{{ cell }}"></div>
+      }
+    </div>
+  }
+</div>

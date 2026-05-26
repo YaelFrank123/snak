@@ -1,0 +1,50 @@
+<div class="snake-game" appKeyboardControls appSwipeControls>
+  <h1 class="snake-game__title">Snake</h1>
+
+  <app-score-panel />
+
+  @if (store.status() === 'idle' || store.status() === 'gameOver') {
+    <div class="snake-game__difficulty">
+      @for (d of difficulties; track d) {
+        <button
+          class="snake-game__diff-btn snake-game__diff-btn--{{ d }}"
+          [class.snake-game__diff-btn--active]="store.difficulty() === d"
+          (click)="store.setDifficulty(d)"
+        >
+          {{ d }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="snake-game__board-wrapper">
+    <app-game-board />
+
+    @if (countdown() !== null) {
+      <div class="snake-game__overlay snake-game__overlay--countdown">
+        {{ countdown() }}
+      </div>
+    }
+    @if (store.status() === 'paused') {
+      <div class="snake-game__overlay">PAUSED</div>
+    }
+    @if (store.status() === 'gameOver') {
+      <div class="snake-game__overlay snake-game__overlay--game-over">GAME OVER</div>
+    }
+  </div>
+
+  <div class="snake-game__actions">
+    <app-start-button (clicked)="onStart()" />
+
+    @if (store.status() === 'running') {
+      <button class="snake-game__pause-btn" (click)="store.pauseGame()">PAUSE</button>
+    }
+    @if (store.status() === 'paused') {
+      <button class="snake-game__pause-btn snake-game__pause-btn--resume" (click)="store.resumeGame()">RESUME</button>
+    }
+  </div>
+
+  <p class="snake-game__hint">
+    Arrow keys / Swipe to move &nbsp;|&nbsp; Space to pause
+  </p>
+</div>

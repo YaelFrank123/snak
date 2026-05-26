@@ -1,0 +1,5 @@
+@if (store.status() === 'idle' || store.status() === 'gameOver') {
+  <button class="start-btn" (click)="clicked.emit()">
+    {{ label }}
+  </button>
+}

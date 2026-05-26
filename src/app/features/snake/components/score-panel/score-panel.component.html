@@ -1,0 +1,26 @@
+<div class="score-panel">
+  <div class="score-panel__row">
+    <span class="score-panel__item">
+      Score:
+      <strong class="score-panel__value" [class.score-panel__value--bump]="scoreBump()">
+        {{ store.score() }}
+      </strong>
+    </span>
+    <span class="score-panel__item">
+      Best: <strong class="score-panel__value">{{ store.highScore() }}</strong>
+    </span>
+  </div>
+
+  @if (store.status() === 'running' || store.status() === 'paused') {
+    <div class="score-panel__speed-bar-wrap" title="Speed: {{ store.speedPercent() }}%">
+      <span class="score-panel__speed-label">Speed</span>
+      <div class="score-panel__speed-bar">
+        <div
+          class="score-panel__speed-fill"
+          [style.width.%]="store.speedPercent()"
+        ></div>
+      </div>
+      <span class="score-panel__speed-pct">{{ store.speedPercent() }}%</span>
+    </div>
+  }
+</div>
